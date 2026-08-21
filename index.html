@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5F7F68" />
+  <meta name="description" content="WeGoWhile — plan trips, discover destinations, share stories, split expenses and travel together." />
+  <title>WeGoWhile — Plan. Explore. Share.</title>
+
+  <style>
+    :root {
+      --primary: #5f7f68;
+      --primary-dark: #46624e;
+      --primary-soft: #eaf1eb;
+      --accent: #d8a85d;
+      --ink: #18211b;
+      --muted: #69746d;
+      --surface: #ffffff;
+      --surface-2: #f5f7f4;
+      --line: #e4e9e4;
+      --shadow: 0 20px 60px rgba(24, 33, 27, .10);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(calc(100% - 40px), var(--max)); margin: auto; }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(228,233,228,.75);
+    }
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; letter-spacing: -.04em; font-size: 22px;
+    }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: var(--primary); color: white;
+      font-size: 18px;
+      box-shadow: 0 8px 22px rgba(95,127,104,.25);
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border-radius: 14px; padding: 13px 19px;
+      font-weight: 750; font-size: 14px;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 25px rgba(95,127,104,.22); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-secondary { background: white; border-color: var(--line); color: var(--ink); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero {
+      padding: 155px 0 95px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(216,168,93,.18), transparent 28%),
+        radial-gradient(circle at 10% 80%, rgba(95,127,104,.14), transparent 30%),
+        linear-gradient(135deg, #fbfcfa 0%, #eef4ef 100%);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr .92fr;
+      gap: 70px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--primary); background: var(--primary-soft);
+      padding: 8px 12px; border-radius: 99px;
+      font-size: 12px; font-weight: 800; letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(46px, 6vw, 78px);
+      line-height: .98; letter-spacing: -.065em;
+      max-width: 750px;
+    }
+    h1 span { color: var(--primary); }
+    .hero-copy {
+      margin: 25px 0 30px;
+      font-size: 18px; color: var(--muted);
+      max-width: 650px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 18px; font-size: 12px; color: var(--muted); }
+
+    .hero-visual { position: relative; min-height: 510px; }
+    .phone {
+      position: absolute; width: 245px; height: 480px;
+      border: 9px solid #20251f; border-radius: 38px;
+      background: #fff; overflow: hidden;
+      box-shadow: 0 35px 80px rgba(24,33,27,.25);
+    }
+    .phone.one { right: 120px; top: 12px; transform: rotate(-7deg); }
+    .phone.two { right: 0; top: 80px; transform: rotate(8deg); }
+    .phone-screen {
+      height: 100%;
+      background: linear-gradient(160deg, #edf5ee, #fff);
+      padding: 30px 16px;
+    }
+    .mock-top { font-weight: 800; font-size: 17px; margin-bottom: 20px; }
+    .mock-image {
+      height: 185px; border-radius: 22px;
+      background:
+        linear-gradient(180deg, transparent 30%, rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80") center/cover;
+      position: relative; overflow: hidden;
+    }
+    .mock-image.mountain {
+      background:
+        linear-gradient(180deg, transparent 30%, rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80") center/cover;
+    }
+    .mock-label { position: absolute; bottom: 14px; left: 14px; color: white; font-weight: 800; font-size: 20px; }
+    .mock-card {
+      background: white; border-radius: 17px; padding: 13px; margin-top: 12px;
+      box-shadow: 0 8px 25px rgba(24,33,27,.08);
+    }
+    .mock-line { height: 9px; border-radius: 8px; background: #e8ece8; margin: 7px 0; }
+    .mock-line.short { width: 55%; }
+    .mock-pill { display:inline-block; padding:6px 9px; border-radius:9px; background:var(--primary-soft); color:var(--primary); font-size:10px; font-weight:800; }
+
+    section { padding: 100px 0; }
+    .section-head { max-width: 700px; margin-bottom: 48px; }
+    .section-kicker { color: var(--primary); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+    h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.05; letter-spacing: -.045em; }
+    .section-head p { margin-top: 15px; color: var(--muted); font-size: 17px; }
+
+    .features { background: var(--surface-2); }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 18px;
+    }
+    .feature {
+      background: white; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px;
+      transition: .2s ease;
+    }
+    .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .icon {
+      width: 48px; height: 48px; border-radius: 15px;
+      display:grid; place-items:center;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 21px; margin-bottom: 20px;
+    }
+    .feature h3 { font-size: 18px; margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: 14px; }
+
+    .workflow {
+      display:grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items:center;
+    }
+    .steps { display:grid; gap: 14px; }
+    .step {
+      display:flex; gap:16px; padding: 20px;
+      border:1px solid var(--line); border-radius:18px;
+      background:white;
+    }
+    .step-num {
+      flex:0 0 38px; height:38px; border-radius:12px;
+      display:grid; place-items:center; background:var(--primary); color:#fff; font-weight:800;
+    }
+    .step h3 { font-size:16px; margin-bottom:3px; }
+    .step p { font-size:13px; color:var(--muted); }
+
+    .showcase {
+      background: #162019; color: white;
+      border-radius: 38px; padding: 70px;
+      position: relative; overflow:hidden;
+    }
+    .showcase:after {
+      content:""; position:absolute; width:400px; height:400px; right:-150px; top:-150px;
+      background: radial-gradient(circle, rgba(216,168,93,.35), transparent 65%);
+    }
+    .showcase-grid { display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:center; position:relative; z-index:1; }
+    .showcase p { color:#c8d0ca; margin-top:14px; }
+    .stats { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; }
+    .stat { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); padding:22px; border-radius:18px; }
+    .stat strong { display:block; font-size:28px; }
+    .stat span { color:#aeb9b1; font-size:12px; }
+
+    .platform-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .platform-card {
+      display:flex; align-items:center; gap:20px; padding:24px;
+      border:1px solid var(--line); border-radius:22px; background:white;
+      transition:.2s ease;
+    }
+    .platform-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--primary); }
+    .platform-icon {
+      width:64px; height:64px; flex:0 0 64px; border-radius:18px;
+      display:grid; place-items:center; background:var(--primary-soft);
+      color:var(--primary); font-size:32px;
+    }
+    .platform-icon.apple { font-family:Arial,sans-serif; font-size:40px; }
+    .platform-icon.windows { font-size:42px; font-weight:700; }
+    .platform-card span { display:block; color:var(--muted); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    .platform-card strong { display:block; font-size:21px; line-height:1.25; margin:3px 0; }
+    .platform-card small { color:var(--primary); font-size:12px; font-weight:700; }
+
+    .cta {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color:white; border-radius:34px; padding:70px;
+      display:flex; justify-content:space-between; align-items:center; gap:35px;
+    }
+    .cta p { color:#e2ebe4; margin-top:10px; max-width:650px; }
+    .cta .btn-secondary { background:white; border:0; color:var(--primary-dark); white-space:nowrap; }
+
+    footer { padding:45px 0; border-top:1px solid var(--line); }
+    .footer-row { display:flex; justify-content:space-between; gap:25px; align-items:center; }
+    footer p { color:var(--muted); font-size:13px; }
+    .footer-links { display:flex; gap:20px; font-size:13px; color:var(--muted); }
+
+    @media (max-width: 900px) {
+      .nav-links { display:none; }
+      .hero-grid, .workflow, .showcase-grid { grid-template-columns:1fr; }
+      .hero-visual { min-height:500px; }
+      .feature-grid { grid-template-columns:repeat(2,1fr); }
+      .platform-grid { grid-template-columns:repeat(2,1fr); }
+      .showcase, .cta { padding:45px 30px; }
+    }
+    @media (max-width: 600px) {
+      .container { width:min(calc(100% - 28px), var(--max)); }
+      .hero { padding-top:125px; }
+      section { padding:70px 0; }
+      .hero-visual { transform:scale(.82); transform-origin:top center; margin-bottom:-70px; }
+      .phone.one { right:100px; }
+      .phone.two { right:0; }
+      .feature-grid { grid-template-columns:1fr; }
+      .cta { flex-direction:column; align-items:flex-start; }
+      .footer-row { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#top">
+        <span class="brand-mark">W</span>
+        <span>WeGoWhile</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#about">About</a>
+      </div>
+
+      <a class="btn btn-primary" href="https://app.wegowhile.com/login">Open App</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">✦ Your travel companion</div>
+        <h1>Plan the journey.<br><span>Live the while.</span></h1>
+        <p class="hero-copy">
+          WeGoWhile brings destination discovery, collaborative trip planning,
+          itineraries, travel stories, conversations and expense splitting
+          together in one simple travel experience.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://app.wegowhile.com/login">Go to WeGoWhile App →</a>
+          <a class="btn btn-secondary" href="#features">Explore features</a>
+        </div>
+
+        <p class="hero-note">Plan together • Discover places • Share memories</p>
+      </div>
+
+      <div class="hero-visual" aria-label="WeGoWhile app preview">
+        <div class="phone one">
+          <div class="phone-screen">
+            <div class="mock-top">Explore</div>
+            <div class="mock-image">
+              <div class="mock-label">Varkala</div>
+            </div>
+            <div class="mock-card">
+              <span class="mock-pill">Trending destination</span>
+              <div class="mock-line"></div>
+              <div class="mock-line short"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone two">
+          <div class="phone-screen">
+            <div class="mock-top">My Trip</div>
+            <div class="mock-image mountain">
+              <div class="mock-label">Munnar</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-line"></div>
+              <div class="mock-line short"></div>
+              <span class="mock-pill">5 days</span>
+              <span class="mock-pill">Trip plan</span>
+            </div>
+            <div class="mock-card">
+              <div class="mock-line"></div>
+              <div class="mock-line short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Everything in one place</div>
+        <h2>Travel planning without the chaos.</h2>
+        <p>
+          From the first destination idea to the final memory, WeGoWhile is
+          designed to keep your travel experience organized and social.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="icon">⌕</div>
+          <h3>Discover destinations</h3>
+          <p>Explore destinations, places and travel inspiration with useful location details, images and stories.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">✦</div>
+          <h3>Create trip plans</h3>
+          <p>Build trips with destinations, schedules, steps and travel details in one organized plan.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">◷</div>
+          <h3>Plan your itinerary</h3>
+          <p>Keep your days and activities organized so everyone knows what is happening and when.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">₹</div>
+          <h3>Split expenses</h3>
+          <p>Track group expenses, support equal or custom splits and make settling up easier.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">♡</div>
+          <h3>Share travel stories</h3>
+          <p>Turn your experiences into stories with destination photos, descriptions and memorable moments.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">⌁</div>
+          <h3>Travel conversations</h3>
+          <p>Discuss plans with your travel group and keep trip-related conversations connected to the journey.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">◉</div>
+          <h3>Location suggestions</h3>
+          <p>Search for places and automatically populate country, state and city information while creating destinations.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">▣</div>
+          <h3>Travel profiles</h3>
+          <p>Manage your profile, personal information, account settings and travel identity from one place.</p>
+        </article>
+
+        <article class="feature">
+          <div class="icon">↗</div>
+          <h3>Built for sharing</h3>
+          <p>Create plans and experiences that can be shared with the people you travel with.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container workflow">
+      <div>
+        <div class="section-kicker">How WeGoWhile works</div>
+        <h2>From “Where should we go?” to “What a trip.”</h2>
+        <p style="color:var(--muted);margin-top:16px;">
+          WeGoWhile keeps the planning process simple while giving travelers
+          the tools they need to build richer trips together.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div><h3>Discover</h3><p>Find destinations and places that inspire your next journey.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div><h3>Create</h3><p>Turn an idea into a structured trip plan with dates and destinations.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div><h3>Coordinate</h3><p>Organize activities, discuss plans and keep everyone aligned.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div><h3>Experience</h3><p>Travel, capture moments and share the story afterwards.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:20px;">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase-grid">
+          <div>
+            <div class="section-kicker" style="color:#d8a85d;">The WeGoWhile idea</div>
+            <h2>More than a map.<br>More than a checklist.</h2>
+            <p>
+              WeGoWhile is built around the idea that travel is not only about
+              reaching a destination. It is about the planning, the people,
+              the unexpected moments and the stories that stay with you.
+            </p>
+            <div style="margin-top:25px;">
+              <a class="btn btn-primary" href="https://app.wegowhile.com/login">Start planning →</a>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong>Trips</strong><span>Create and organize travel plans</span></div>
+            <div class="stat"><strong>Places</strong><span>Discover destinations and locations</span></div>
+            <div class="stat"><strong>Stories</strong><span>Share experiences and memories</span></div>
+            <div class="stat"><strong>Groups</strong><span>Plan and travel together</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Available everywhere</div>
+        <h2>WeGoWhile, wherever you travel.</h2>
+        <p>Plan trips, discover destinations and stay connected across your favorite devices.</p>
+      </div>
+
+      <div class="platform-grid">
+        <a class="platform-card" href="https://wegowhile.com/ios">
+          <div class="platform-icon apple"></div>
+          <div><span>Download for</span><strong>iOS</strong><small>wegowhile.com/ios ↗</small></div>
+        </a>
+        <a class="platform-card" href="https://wegowhile.com/android">
+          <div class="platform-icon">🤖</div>
+          <div><span>Download for</span><strong>Android</strong><small>wegowhile.com/android ↗</small></div>
+        </a>
+        <a class="platform-card" href="https://wegowhile.com/web">
+          <div class="platform-icon">🌐</div>
+          <div><span>Open</span><strong>Web</strong><small>wegowhile.com/web ↗</small></div>
+        </a>
+        <a class="platform-card" href="https://wegowhile.com/windows">
+          <div class="platform-icon windows">⊞</div>
+          <div><span>Download for</span><strong>Windows</strong><small>wegowhile.com/windows ↗</small></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px;">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <div class="section-kicker" style="color:#d8a85d;">Ready to go?</div>
+          <h2>Make your next trip a WeGoWhile trip.</h2>
+          <p>Open the app, discover a destination and start building your journey.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://app.wegowhile.com/login">Open WeGoWhile App →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark">W</span><span>WeGoWhile</span></a>
+      <p style="margin-top:8px;">Plan. Explore. Share.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="https://app.wegowhile.com/login">Login</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
