@@ -3,267 +3,457 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#5F7F68" />
+  <meta name="theme-color" content="#5f7f68" />
   <meta name="description" content="WeGoWhile — plan trips, discover destinations, share stories, split expenses and travel together." />
   <title>WeGoWhile — Plan. Explore. Share.</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+   <link rel="icon" type="image/png" href="wegowhile-logo-only-large.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --primary: #5f7f68;
-      --primary-dark: #46624e;
-      --primary-soft: #eaf1eb;
+      --primary-dark: #3e5645;
+      --primary-light: #7b9f85;
       --accent: #d8a85d;
-      --ink: #18211b;
-      --muted: #69746d;
-      --surface: #ffffff;
-      --surface-2: #f5f7f4;
-      --line: #e4e9e4;
-      --shadow: 0 20px 60px rgba(24, 33, 27, .10);
-      --radius: 24px;
-      --max: 1180px;
+      --ink: #0d140e;
+      --muted: #4e5a51;
+      
+      /* Glassmorphism Design Tokens */
+      --glass-bg: rgba(255, 255, 255, 0.45);
+      --glass-bg-hover: rgba(255, 255, 255, 0.65);
+      --glass-dark: rgba(18, 28, 20, 0.65);
+      --glass-dark-hover: rgba(18, 28, 20, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --glass-border-subtle: rgba(255, 255, 255, 0.3);
+      --glass-border-dark: rgba(255, 255, 255, 0.12);
+      --glass-blur: blur(20px);
+      --glass-shadow: 0 16px 40px 0 rgba(18, 33, 22, 0.08);
+      --glass-shadow-lg: 0 30px 60px 0 rgba(18, 33, 22, 0.15);
+
+      --radius-sm: 14px;
+      --radius-md: 24px;
+      --radius-lg: 36px;
+      --max: 1200px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    
     body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       color: var(--ink);
-      background: var(--surface);
+      background: #eef3ef;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* Vibrant Ambient Background Mesh for Glass Effect */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(95, 127, 104, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(216, 168, 93, 0.30), transparent 40%),
+        radial-gradient(circle at 50% 60%, rgba(123, 159, 133, 0.25), transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(95, 127, 104, 0.30), transparent 45%),
+        linear-gradient(135deg, #e8f0ea 0%, #f4f8f5 50%, #eae3d2 100%);
+      background-attachment: fixed;
+    }
+
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    .container { width: min(calc(100% - 40px), var(--max)); margin: auto; }
+    .container { width: min(calc(100% - 48px), var(--max)); margin: auto; }
 
+    /* Glass Header & Navbar */
     header {
       position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      background: rgba(255,255,255,.82);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(228,233,228,.75);
+      top: 16px; left: 0; right: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
     }
     nav {
-      height: 76px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
+      padding: 0 28px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 99px;
+      box-shadow: var(--glass-shadow);
     }
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; letter-spacing: -.04em; font-size: 22px;
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; letter-spacing: -.03em; font-size: 20px;
     }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       display: grid; place-items: center;
-      background: var(--primary); color: white;
-      font-size: 18px;
-      box-shadow: 0 8px 22px rgba(95,127,104,.25);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
     }
-    .nav-links { display: flex; gap: 28px; align-items: center; }
-    .nav-links a { font-size: 14px; color: var(--muted); font-weight: 600; }
-    .nav-links a:hover { color: var(--primary); }
+    .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+    
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      font-size: 14px; color: var(--muted); font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--primary-dark); }
 
+    /* Glass Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border-radius: 14px; padding: 13px 19px;
-      font-weight: 750; font-size: 14px;
-      border: 1px solid transparent;
-      transition: .2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 99px; padding: 14px 28px;
+      font-weight: 700; font-size: 14px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
     }
-    .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 25px rgba(95,127,104,.22); }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-    .btn-secondary { background: white; border-color: var(--line); color: var(--ink); }
-    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: rgba(95, 127, 104, 0.85);
+      color: white;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 24px rgba(95, 127, 104, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(95, 127, 104, 0.4);
+    }
+    .btn-secondary {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      box-shadow: var(--glass-shadow);
+    }
+    .btn-secondary:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 255, 255, 0.9);
+      color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
 
+    /* Hero Section */
     .hero {
-      padding: 155px 0 95px;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(216,168,93,.18), transparent 28%),
-        radial-gradient(circle at 10% 80%, rgba(95,127,104,.14), transparent 30%),
-        linear-gradient(135deg, #fbfcfa 0%, #eef4ef 100%);
-      overflow: hidden;
+      padding: 190px 0 100px;
+      position: relative;
     }
     .hero-grid {
-      display: grid; grid-template-columns: 1.08fr .92fr;
-      gap: 70px; align-items: center;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px; align-items: center;
     }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      color: var(--primary); background: var(--primary-soft);
-      padding: 8px 12px; border-radius: 99px;
-      font-size: 12px; font-weight: 800; letter-spacing: .04em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 8px 18px; border-radius: 99px;
+      font-size: 13px; font-weight: 700;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      margin-bottom: 24px;
     }
     h1 {
-      font-size: clamp(46px, 6vw, 78px);
-      line-height: .98; letter-spacing: -.065em;
-      max-width: 750px;
+      font-size: clamp(48px, 5.5vw, 74px);
+      line-height: 1.05; letter-spacing: -.04em; font-weight: 800;
     }
-    h1 span { color: var(--primary); }
+    h1 span {
+      color: var(--primary-dark);
+      background: linear-gradient(135deg, #3e5645 0%, #5f7f68 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .hero-copy {
-      margin: 25px 0 30px;
+      margin: 24px 0 32px;
       font-size: 18px; color: var(--muted);
-      max-width: 650px;
+      max-width: 540px; font-weight: 500; line-height: 1.6;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-note { margin-top: 18px; font-size: 12px; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-note {
+      margin-top: 24px; font-size: 13px; color: var(--muted);
+      display: flex; align-items: center; gap: 12px; font-weight: 600;
+    }
+    .hero-note span { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
 
-    .hero-visual { position: relative; min-height: 510px; }
+    /* Glass Mockup Phones */
+    .hero-visual { position: relative; min-height: 520px; display: flex; justify-content: center; }
     .phone {
-      position: absolute; width: 245px; height: 480px;
-      border: 9px solid #20251f; border-radius: 38px;
-      background: #fff; overflow: hidden;
-      box-shadow: 0 35px 80px rgba(24,33,27,.25);
+      position: absolute; width: 260px; height: 510px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 44px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      overflow: hidden;
+      box-shadow: var(--glass-shadow-lg);
+      transition: transform 0.5s ease;
+      padding: 8px;
     }
-    .phone.one { right: 120px; top: 12px; transform: rotate(-7deg); }
-    .phone.two { right: 0; top: 80px; transform: rotate(8deg); }
+    .phone.one {
+      right: 130px; top: 0;
+      transform: rotate(-6deg);
+      z-index: 2;
+    }
+    .phone.two {
+      right: 0px; top: 60px;
+      transform: rotate(6deg);
+      z-index: 1;
+    }
+    .phone:hover { transform: translateY(-8deg) rotate(0deg); z-index: 3; }
     .phone-screen {
       height: 100%;
-      background: linear-gradient(160deg, #edf5ee, #fff);
-      padding: 30px 16px;
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 24px 16px;
     }
-    .mock-top { font-weight: 800; font-size: 17px; margin-bottom: 20px; }
+    .mock-top { font-weight: 800; font-size: 18px; margin-bottom: 16px; letter-spacing: -0.02em; }
     .mock-image {
-      height: 185px; border-radius: 22px;
+      height: 190px; border-radius: var(--radius-sm);
       background:
-        linear-gradient(180deg, transparent 30%, rgba(0,0,0,.55)),
+        linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6)),
         url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80") center/cover;
       position: relative; overflow: hidden;
     }
     .mock-image.mountain {
       background:
-        linear-gradient(180deg, transparent 30%, rgba(0,0,0,.55)),
+        linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6)),
         url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80") center/cover;
     }
-    .mock-label { position: absolute; bottom: 14px; left: 14px; color: white; font-weight: 800; font-size: 20px; }
+    .mock-label { position: absolute; bottom: 14px; left: 14px; color: white; font-weight: 800; font-size: 18px; }
     .mock-card {
-      background: white; border-radius: 17px; padding: 13px; margin-top: 12px;
-      box-shadow: 0 8px 25px rgba(24,33,27,.08);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-sm); padding: 14px; margin-top: 12px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
     }
-    .mock-line { height: 9px; border-radius: 8px; background: #e8ece8; margin: 7px 0; }
-    .mock-line.short { width: 55%; }
-    .mock-pill { display:inline-block; padding:6px 9px; border-radius:9px; background:var(--primary-soft); color:var(--primary); font-size:10px; font-weight:800; }
+    .mock-line { height: 8px; border-radius: 4px; background: rgba(0,0,0,0.06); margin: 6px 0; }
+    .mock-line.short { width: 50%; }
+    .mock-pill {
+      display: inline-block; padding: 4px 10px; border-radius: 99px;
+      background: rgba(95, 127, 104, 0.2); color: var(--primary-dark);
+      font-size: 11px; font-weight: 700; margin-right: 4px; margin-top: 4px;
+    }
 
+    /* Section Global Styles */
     section { padding: 100px 0; }
-    .section-head { max-width: 700px; margin-bottom: 48px; }
-    .section-kicker { color: var(--primary); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
-    h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.05; letter-spacing: -.045em; }
-    .section-head p { margin-top: 15px; color: var(--muted); font-size: 17px; }
+    .section-head { max-width: 640px; margin-bottom: 56px; }
+    .section-kicker {
+      color: var(--primary-dark); font-size: 13px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+    .section-head p { margin-top: 16px; color: var(--muted); font-size: 18px; font-weight: 500; }
 
-    .features { background: var(--surface-2); }
+    /* Glass Feature Cards (Bento) */
     .feature-grid {
-      display: grid; grid-template-columns: repeat(3,1fr); gap: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
     }
-    .feature {
-      background: white; border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 28px;
-      transition: .2s ease;
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 36px 30px;
+      box-shadow: var(--glass-shadow);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 255, 255, 0.9);
+      transform: translateY(-6px);
+      box-shadow: var(--glass-shadow-lg);
+    }
+    .feature.featured-wide { grid-column: span 2; }
     .icon {
-      width: 48px; height: 48px; border-radius: 15px;
-      display:grid; place-items:center;
-      background: var(--primary-soft); color: var(--primary);
-      font-size: 21px; margin-bottom: 20px;
+      width: 52px; height: 52px; border-radius: 16px;
+      display: grid; place-items: center;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--glass-border);
+      color: var(--primary-dark);
+      font-size: 22px; margin-bottom: 24px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
-    .feature h3 { font-size: 18px; margin-bottom: 8px; }
-    .feature p { color: var(--muted); font-size: 14px; }
+    .feature h3 { font-size: 20px; margin-bottom: 10px; font-weight: 700; letter-spacing: -0.01em; }
+    .feature p { color: var(--muted); font-size: 15px; line-height: 1.6; font-weight: 500; }
 
+    /* Glass Workflow Section */
     .workflow {
-      display:grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items:center;
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: center;
     }
-    .steps { display:grid; gap: 14px; }
+    .steps { display: grid; gap: 20px; }
     .step {
-      display:flex; gap:16px; padding: 20px;
-      border:1px solid var(--line); border-radius:18px;
-      background:white;
+      display: flex; gap: 20px; padding: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .step:hover {
+      transform: translateX(8px);
+      background: var(--glass-bg-hover);
     }
     .step-num {
-      flex:0 0 38px; height:38px; border-radius:12px;
-      display:grid; place-items:center; background:var(--primary); color:#fff; font-weight:800;
+      flex: 0 0 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: var(--primary); color: #fff;
+      font-weight: 800; font-size: 16px;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 6px 16px rgba(95, 127, 104, 0.3);
     }
-    .step h3 { font-size:16px; margin-bottom:3px; }
-    .step p { font-size:13px; color:var(--muted); }
+    .step h3 { font-size: 18px; margin-bottom: 4px; font-weight: 700; }
+    .step p { font-size: 14px; color: var(--muted); font-weight: 500; }
 
+    /* Dark Glass Showcase Section */
     .showcase {
-      background: #162019; color: white;
-      border-radius: 38px; padding: 70px;
-      position: relative; overflow:hidden;
+      background: var(--glass-dark);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid var(--glass-border-dark);
+      color: white;
+      border-radius: var(--radius-lg); padding: 80px 60px;
+      position: relative; overflow: hidden;
+      box-shadow: var(--glass-shadow-lg);
     }
-    .showcase:after {
-      content:""; position:absolute; width:400px; height:400px; right:-150px; top:-150px;
-      background: radial-gradient(circle, rgba(216,168,93,.35), transparent 65%);
+    .showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .showcase p { color: #cfd8d1; margin-top: 16px; font-size: 17px; line-height: 1.6; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .stat {
+      border: 1px solid var(--glass-border-dark);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 28px 24px; border-radius: var(--radius-sm);
     }
-    .showcase-grid { display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:center; position:relative; z-index:1; }
-    .showcase p { color:#c8d0ca; margin-top:14px; }
-    .stats { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; }
-    .stat { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); padding:22px; border-radius:18px; }
-    .stat strong { display:block; font-size:28px; }
-    .stat span { color:#aeb9b1; font-size:12px; }
+    .stat strong { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: white; }
+    .stat span { color: #a3b2a6; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .platform-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    /* Glass Platform Cards */
+    .platform-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .platform-card {
-      display:flex; align-items:center; gap:20px; padding:24px;
-      border:1px solid var(--line); border-radius:22px; background:white;
-      transition:.2s ease;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+      min-height: 180px; padding: 28px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--glass-shadow);
+      transition: all 0.3s ease;
     }
-    .platform-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--primary); }
+    .platform-card:hover {
+      transform: translateY(-6px);
+      background: var(--glass-bg-hover);
+      border-color: rgba(255,255,255,0.9);
+      box-shadow: var(--glass-shadow-lg);
+    }
     .platform-icon {
-      width:64px; height:64px; flex:0 0 64px; border-radius:18px;
-      display:grid; place-items:center; background:var(--primary-soft);
-      color:var(--primary); font-size:32px;
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--glass-border);
+      color: var(--ink); font-size: 24px; margin-bottom: 16px;
     }
-    .platform-icon.apple { font-family:Arial,sans-serif; font-size:40px; }
-    .platform-icon.windows { font-size:42px; font-weight:700; }
-    .platform-card span { display:block; color:var(--muted); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
-    .platform-card strong { display:block; font-size:21px; line-height:1.25; margin:3px 0; }
-    .platform-card small { color:var(--primary); font-size:12px; font-weight:700; }
+    .platform-card span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .platform-card strong { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; margin: 4px 0 8px; }
+    .platform-card small { color: var(--primary-dark); font-size: 13px; font-weight: 700; }
 
+    /* Glass Call-To-Action */
     .cta {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color:white; border-radius:34px; padding:70px;
-      display:flex; justify-content:space-between; align-items:center; gap:35px;
+      background: rgba(95, 127, 104, 0.85);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white; border-radius: var(--radius-lg); padding: 80px 60px;
+      display: flex; justify-content: space-between; align-items: center; gap: 40px;
+      box-shadow: var(--glass-shadow-lg);
     }
-    .cta p { color:#e2ebe4; margin-top:10px; max-width:650px; }
-    .cta .btn-secondary { background:white; border:0; color:var(--primary-dark); white-space:nowrap; }
+    .cta h2 { font-size: clamp(32px, 3.5vw, 44px); }
+    .cta p { color: #e5eee7; margin-top: 12px; font-size: 18px; max-width: 580px; }
+    .cta .btn-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #ffffff;
+      color: var(--primary-dark);
+      white-space: nowrap; font-size: 15px;
+    }
+    .cta .btn-secondary:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
 
-    footer { padding:45px 0; border-top:1px solid var(--line); }
-    .footer-row { display:flex; justify-content:space-between; gap:25px; align-items:center; }
-    footer p { color:var(--muted); font-size:13px; }
-    .footer-links { display:flex; gap:20px; font-size:13px; color:var(--muted); }
+    /* Glass Footer */
+    footer { padding: 60px 0 40px; }
+    .footer-glass {
+      padding: 40px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--glass-shadow);
+    }
+    .footer-row { display: flex; justify-content: space-between; gap: 32px; align-items: center; }
+    footer p { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .footer-links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); font-weight: 600; }
+    .footer-links a:hover { color: var(--primary-dark); }
 
-    @media (max-width: 900px) {
-      .nav-links { display:none; }
-      .hero-grid, .workflow, .showcase-grid { grid-template-columns:1fr; }
-      .hero-visual { min-height:500px; }
-      .feature-grid { grid-template-columns:repeat(2,1fr); }
-      .platform-grid { grid-template-columns:repeat(2,1fr); }
-      .showcase, .cta { padding:45px 30px; }
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature.featured-wide { grid-column: span 1; }
+      .platform-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 868px) {
+      .nav-links { display: none; }
+      .hero-grid, .workflow, .showcase-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { min-height: 440px; }
+      .phone.one { right: 50%; transform: translateX(10%) rotate(-6deg); }
+      .phone.two { right: 50%; transform: translateX(50%) rotate(6deg); }
+      .showcase, .cta { padding: 50px 32px; }
+      .cta { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 600px) {
-      .container { width:min(calc(100% - 28px), var(--max)); }
-      .hero { padding-top:125px; }
-      section { padding:70px 0; }
-      .hero-visual { transform:scale(.82); transform-origin:top center; margin-bottom:-70px; }
-      .phone.one { right:100px; }
-      .phone.two { right:0; }
-      .feature-grid { grid-template-columns:1fr; }
-      .cta { flex-direction:column; align-items:flex-start; }
-      .footer-row { flex-direction:column; align-items:flex-start; }
+      .container { width: min(calc(100% - 32px), var(--max)); }
+      .hero { padding-top: 150px; }
+      section { padding: 70px 0; }
+      .feature-grid, .platform-grid { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; align-items: flex-start; gap: 20px; }
     }
   </style>
 </head>
 
 <body>
+
 <header>
   <div class="container">
     <nav>
       <a class="brand" href="#top">
-        <span class="brand-mark">W</span>
+        <span class="brand-mark">
+          <img src="wegowhile-logo-only-large.png" alt="WeGoWhile logo" style="width:22px;height:22px;">
+        </span>
         <span>WeGoWhile</span>
       </a>
 
@@ -283,12 +473,10 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">✦ Your travel companion</div>
+        <div class="eyebrow">✦ Your complete travel companion</div>
         <h1>Plan the journey.<br><span>Live the while.</span></h1>
         <p class="hero-copy">
-          WeGoWhile brings destination discovery, collaborative trip planning,
-          itineraries, travel stories, conversations and expense splitting
-          together in one simple travel experience.
+          Destination discovery, collaborative itineraries, travel stories, conversations, and expense splitting—all beautifully integrated in one app.
         </p>
 
         <div class="hero-actions">
@@ -296,7 +484,9 @@
           <a class="btn btn-secondary" href="#features">Explore features</a>
         </div>
 
-        <p class="hero-note">Plan together • Discover places • Share memories</p>
+        <div class="hero-note">
+          <span></span> Plan together <span></span> Discover places <span></span> Share memories
+        </div>
       </div>
 
       <div class="hero-visual" aria-label="WeGoWhile app preview">
@@ -321,13 +511,9 @@
               <div class="mock-label">Munnar</div>
             </div>
             <div class="mock-card">
-              <div class="mock-line"></div>
-              <div class="mock-line short"></div>
               <span class="mock-pill">5 days</span>
               <span class="mock-pill">Trip plan</span>
-            </div>
-            <div class="mock-card">
-              <div class="mock-line"></div>
+              <div class="mock-line" style="margin-top:10px;"></div>
               <div class="mock-line short"></div>
             </div>
           </div>
@@ -336,70 +522,63 @@
     </div>
   </section>
 
-  <section id="features" class="features">
+  <section id="features">
     <div class="container">
       <div class="section-head">
         <div class="section-kicker">Everything in one place</div>
         <h2>Travel planning without the chaos.</h2>
         <p>
-          From the first destination idea to the final memory, WeGoWhile is
-          designed to keep your travel experience organized and social.
+          From the spark of a new idea to your final memory, WeGoWhile keeps your travel organized and social.
         </p>
       </div>
 
       <div class="feature-grid">
-        <article class="feature">
+        <article class="glass-card feature featured-wide">
           <div class="icon">⌕</div>
           <h3>Discover destinations</h3>
-          <p>Explore destinations, places and travel inspiration with useful location details, images and stories.</p>
+          <p>Explore destinations, hidden local gems, and inspiring travel stories with curated photos, reviews, and interactive location details.</p>
         </article>
 
-        <article class="feature">
+        <article class="glass-card feature">
           <div class="icon">✦</div>
           <h3>Create trip plans</h3>
-          <p>Build trips with destinations, schedules, steps and travel details in one organized plan.</p>
+          <p>Build comprehensive trip plans with flexible dates, target destinations, and integrated trip details.</p>
         </article>
 
-        <article class="feature">
+        <article class="glass-card feature">
           <div class="icon">◷</div>
           <h3>Plan your itinerary</h3>
-          <p>Keep your days and activities organized so everyone knows what is happening and when.</p>
+          <p>Keep daily schedules, activities, and bookings organized so everyone in your group stays on the same page.</p>
         </article>
 
-        <article class="feature">
+        <article class="glass-card feature">
           <div class="icon">₹</div>
           <h3>Split expenses</h3>
-          <p>Track group expenses, support equal or custom splits and make settling up easier.</p>
+          <p>Track group spending seamlessly with equal or custom expense splits, making settling up simple.</p>
         </article>
 
-        <article class="feature">
+        <article class="glass-card feature">
           <div class="icon">♡</div>
           <h3>Share travel stories</h3>
-          <p>Turn your experiences into stories with destination photos, descriptions and memorable moments.</p>
+          <p>Turn past adventures into rich, visual stories with photo galleries, journal entries, and recommendations.</p>
         </article>
 
-        <article class="feature">
+        <article class="glass-card feature">
           <div class="icon">⌁</div>
-          <h3>Travel conversations</h3>
-          <p>Discuss plans with your travel group and keep trip-related conversations connected to the journey.</p>
+          <h3>Group conversations</h3>
+          <p>Chat directly inside your trip workspace to keep decisions and links attached to your travel plans.</p>
         </article>
 
-        <article class="feature">
+        <article class="glass-card feature">
           <div class="icon">◉</div>
           <h3>Location suggestions</h3>
-          <p>Search for places and automatically populate country, state and city information while creating destinations.</p>
+          <p>Auto-fill country, state, and city information automatically whenever you add new places.</p>
         </article>
 
-        <article class="feature">
+        <article class="glass-card feature">
           <div class="icon">▣</div>
           <h3>Travel profiles</h3>
-          <p>Manage your profile, personal information, account settings and travel identity from one place.</p>
-        </article>
-
-        <article class="feature">
-          <div class="icon">↗</div>
-          <h3>Built for sharing</h3>
-          <p>Create plans and experiences that can be shared with the people you travel with.</p>
+          <p>Personalize your travel identity, manage preferences, and store saved destinations in one central profile.</p>
         </article>
       </div>
     </div>
@@ -410,55 +589,52 @@
       <div>
         <div class="section-kicker">How WeGoWhile works</div>
         <h2>From “Where should we go?” to “What a trip.”</h2>
-        <p style="color:var(--muted);margin-top:16px;">
-          WeGoWhile keeps the planning process simple while giving travelers
-          the tools they need to build richer trips together.
+        <p style="color:var(--muted); margin-top:16px;">
+          A simple four-step experience designed to make collaborative travel effortless.
         </p>
       </div>
 
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
-          <div><h3>Discover</h3><p>Find destinations and places that inspire your next journey.</p></div>
+          <div><h3>Discover</h3><p>Explore places and save ideas that spark your next journey.</p></div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <div><h3>Create</h3><p>Turn an idea into a structured trip plan with dates and destinations.</p></div>
+          <div><h3>Create</h3><p>Turn ideas into structured trip plans with travel dates and routes.</p></div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <div><h3>Coordinate</h3><p>Organize activities, discuss plans and keep everyone aligned.</p></div>
+          <div><h3>Coordinate</h3><p>Build day-by-day itineraries and split expenses with friends.</p></div>
         </div>
         <div class="step">
           <div class="step-num">4</div>
-          <div><h3>Experience</h3><p>Travel, capture moments and share the story afterwards.</p></div>
+          <div><h3>Experience</h3><p>Travel together, log moments, and publish your trip stories.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="about" style="padding-top:20px;">
+  <section id="about" style="padding-top:0;">
     <div class="container">
       <div class="showcase">
         <div class="showcase-grid">
           <div>
-            <div class="section-kicker" style="color:#d8a85d;">The WeGoWhile idea</div>
-            <h2>More than a map.<br>More than a checklist.</h2>
+            <div class="section-kicker" style="color:var(--accent);">The WeGoWhile Vision</div>
+            <h2 style="color: white;">More than a map.<br>More than a checklist.</h2>
             <p>
-              WeGoWhile is built around the idea that travel is not only about
-              reaching a destination. It is about the planning, the people,
-              the unexpected moments and the stories that stay with you.
+              We believe travel is about the journey as much as the destination—the collaborative planning, shared moments, and lasting memories along the way.
             </p>
-            <div style="margin-top:25px;">
+            <div style="margin-top:32px;">
               <a class="btn btn-primary" href="https://app.wegowhile.com/login">Start planning →</a>
             </div>
           </div>
 
           <div class="stats">
-            <div class="stat"><strong>Trips</strong><span>Create and organize travel plans</span></div>
-            <div class="stat"><strong>Places</strong><span>Discover destinations and locations</span></div>
-            <div class="stat"><strong>Stories</strong><span>Share experiences and memories</span></div>
-            <div class="stat"><strong>Groups</strong><span>Plan and travel together</span></div>
+            <div class="stat"><strong>Trips</strong><span>Organize plans</span></div>
+            <div class="stat"><strong>Places</strong><span>Explore spots</span></div>
+            <div class="stat"><strong>Stories</strong><span>Share memories</span></div>
+            <div class="stat"><strong>Groups</strong><span>Travel together</span></div>
           </div>
         </div>
       </div>
@@ -470,37 +646,53 @@
       <div class="section-head">
         <div class="section-kicker">Available everywhere</div>
         <h2>WeGoWhile, wherever you travel.</h2>
-        <p>Plan trips, discover destinations and stay connected across your favorite devices.</p>
+        <p>Access your itineraries and travel plans seamlessly across all your devices.</p>
       </div>
 
       <div class="platform-grid">
         <a class="platform-card" href="https://wegowhile.com/ios">
-          <div class="platform-icon apple"></div>
-          <div><span>Download for</span><strong>iOS</strong><small>wegowhile.com/ios ↗</small></div>
+          <div class="platform-icon"></div>
+          <div>
+            <span>Download for</span>
+            <strong>iOS</strong>
+            <small>wegowhile.com/ios ↗</small>
+          </div>
         </a>
         <a class="platform-card" href="https://wegowhile.com/android">
           <div class="platform-icon">🤖</div>
-          <div><span>Download for</span><strong>Android</strong><small>wegowhile.com/android ↗</small></div>
+          <div>
+            <span>Download for</span>
+            <strong>Android</strong>
+            <small>wegowhile.com/android ↗</small>
+          </div>
         </a>
         <a class="platform-card" href="https://wegowhile.com/web">
           <div class="platform-icon">🌐</div>
-          <div><span>Open</span><strong>Web</strong><small>wegowhile.com/web ↗</small></div>
+          <div>
+            <span>Open</span>
+            <strong>Web App</strong>
+            <small>wegowhile.com/web ↗</small>
+          </div>
         </a>
         <a class="platform-card" href="https://wegowhile.com/windows">
-          <div class="platform-icon windows">⊞</div>
-          <div><span>Download for</span><strong>Windows</strong><small>wegowhile.com/windows ↗</small></div>
+          <div class="platform-icon">⊞</div>
+          <div>
+            <span>Download for</span>
+            <strong>Windows</strong>
+            <small>wegowhile.com/windows ↗</small>
+          </div>
         </a>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:10px;">
+  <section style="padding-top:0;">
     <div class="container">
       <div class="cta">
         <div>
-          <div class="section-kicker" style="color:#d8a85d;">Ready to go?</div>
-          <h2>Make your next trip a WeGoWhile trip.</h2>
-          <p>Open the app, discover a destination and start building your journey.</p>
+          <div class="section-kicker" style="color:var(--accent);">Ready to go?</div>
+          <h2 style="color:white;">Make your next trip a WeGoWhile trip.</h2>
+          <p>Open the app, discover your next destination, and start building your adventure.</p>
         </div>
         <a class="btn btn-secondary" href="https://app.wegowhile.com/login">Open WeGoWhile App →</a>
       </div>
@@ -509,17 +701,27 @@
 </main>
 
 <footer>
-  <div class="container footer-row">
-    <div>
-      <a class="brand" href="#top"><span class="brand-mark">W</span><span>WeGoWhile</span></a>
-      <p style="margin-top:8px;">Plan. Explore. Share.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="https://app.wegowhile.com/login">Login</a>
+  <div class="container">
+    <div class="footer-glass footer-row">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark"><img src="wegowhile-logo-only-large.png" alt="WeGoWhile logo" style="width:22px;height:22px;"></span>
+          <span>WeGoWhile</span>
+        </a>
+        <p style="margin-top:8px;">Plan. Explore. Share.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#platforms">Platforms</a>
+        <a href="https://app.wegowhile.com/login">Login</a>
+      </div>
     </div>
   </div>
+  <p style="text-align:center;margin-top: 10px;">
+    @Copyright WeGoWhile & <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+  </p>
 </footer>
+
 </body>
 </html>

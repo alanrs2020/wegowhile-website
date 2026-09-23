@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WegoWhile Privacy Policy" />
+  <title>Privacy Policy | WegoWhile</title>
+  <style>
+    :root {
+      --primary: #173A2A;
+      --primary-dark: #10271D;
+      --accent: #DFFF4F;
+      --background: #F6F8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F9F5;
+      --text: #18231D;
+      --muted: #68736B;
+      --border: #E4E9E3;
+      --link: #173A2A;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--link);
+      font-weight: 600;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(223, 255, 79, 0.16), transparent 28%),
+        linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 72px 20px 64px;
+    }
+
+    .hero-inner,
+    main,
+    footer {
+      width: min(920px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .92;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: var(--primary-dark);
+      background: var(--accent);
+      font-size: 17px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      color: rgba(255,255,255,.78);
+      font-size: 17px;
+    }
+
+    .meta {
+      margin-top: 24px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta span {
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      font-size: 12px;
+      color: rgba(255,255,255,.84);
+    }
+
+    main {
+      margin-top: 28px;
+      margin-bottom: 48px;
+    }
+
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 35px rgba(16,39,29,.05);
+    }
+
+    .notice strong { color: var(--primary); }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 35px rgba(16,39,29,.035);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 22px 0 7px;
+      font-size: 17px;
+      color: var(--primary-dark);
+    }
+
+    p { margin: 9px 0; }
+
+    ul {
+      margin: 10px 0 0 20px;
+      padding: 0;
+    }
+
+    li { margin: 7px 0; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+    }
+
+    .data-table tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: #F0F7E9;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+    }
+
+    .contact-card {
+      padding: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    footer {
+      padding: 0 0 55px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 52px 20px 46px; }
+      .hero-inner, main, footer { width: min(100% - 28px, 920px); }
+      section { padding: 22px; border-radius: 17px; }
+      .notice { padding: 17px 18px; }
+      .data-table { display: block; overflow-x: auto; }
+      .data-table th, .data-table td { min-width: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    BEFORE PUBLISHING:
+    1. Replace VaveNet with your legal developer/company name.
+    2. Replace wegowhile@gmail.com with a real monitored email address.
+    3. Update any data practices, third-party services, permissions, analytics, ads,
+       payment providers, crash reporting, or AI services to exactly match the app.
+    4. If your app has a dedicated account-deletion webpage, add its URL below.
+  -->
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        WegoWhile
+      </div>
+
+      <h1>Privacy Policy</h1>
+      <p>
+        This Privacy Policy explains how WegoWhile collects, uses, stores,
+        shares, and protects information when you use our app and related services.
+      </p>
+
+      <div class="meta">
+        <span>Effective: September 23, 2026</span>
+        <span>App: WegoWhile</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice">
+      <strong>Important:</strong> WegoWhile is designed to help people discover destinations,
+      plan trips, share travel stories, interact with other travelers, and manage travel-related content.
+      We aim to collect only information that is reasonably necessary to provide these features.
+    </div>
+
+    <section id="developer">
+      <h2>1. Developer Information</h2>
+      <p>
+        WegoWhile is operated by <strong>VaveNet</strong> ("we", "us", or "our").
+      </p>
+      <div class="contact-card">
+        <strong>Privacy contact</strong><br />
+        Email: <a href="mailto:wegowhile@gmail.com">wegowhile@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="information">
+      <h2>2. Information We Collect</h2>
+      <p>Depending on how you use WegoWhile, we may collect the following categories of information:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Examples</th>
+            <th>Why we use it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account information</td>
+            <td>Name, username, email address, phone number, password credentials, verification status</td>
+            <td>Account creation, authentication, verification, security, and account management</td>
+          </tr>
+          <tr>
+            <td>Profile information</td>
+            <td>Profile photo, cover image, biography, country, state, interests, public/private profile setting</td>
+            <td>To provide your profile and social/travel features</td>
+          </tr>
+          <tr>
+            <td>Travel information</td>
+            <td>Trips, plans, destinations, itineraries, saved plans, travel preferences</td>
+            <td>To create, store, organize, and display your travel plans</td>
+          </tr>
+          <tr>
+            <td>User-generated content</td>
+            <td>Travel stories, photos, comments, likes, favorites, and related content</td>
+            <td>To publish and provide social features you choose to use</td>
+          </tr>
+          <tr>
+            <td>Location information</td>
+            <td>Location information you choose to provide or information needed for location-based features</td>
+            <td>To support travel discovery, destination-related functionality, and map/location features</td>
+          </tr>
+          <tr>
+            <td>Technical information</td>
+            <td>Device type, operating-system version, app version, IP address, diagnostic or log information where available</td>
+            <td>Security, troubleshooting, performance, and service reliability</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="callout">
+        <strong>Passwords:</strong> We do not intend to store passwords in plain text.
+        Passwords should be stored using secure one-way hashing and appropriate authentication controls.
+      </p>
+    </section>
+
+    <section id="use">
+      <h2>3. How We Use Information</h2>
+      <p>We may use information to:</p>
+      <ul>
+        <li>Create, authenticate, and secure your WegoWhile account.</li>
+        <li>Provide profiles, destinations, trip planning, itineraries, and saved plans.</li>
+        <li>Publish and display travel stories and other content that you choose to share.</li>
+        <li>Enable comments, likes, favorites, follows, and other social interactions.</li>
+        <li>Send account-related messages such as verification, security, or service notifications.</li>
+        <li>Maintain, troubleshoot, protect, and improve the app and its infrastructure.</li>
+        <li>Prevent fraud, abuse, unauthorized access, and violations of our rules.</li>
+        <li>Comply with applicable legal obligations and respond to lawful requests.</li>
+      </ul>
+    </section>
+
+    <section id="sharing">
+      <h2>4. When We Share Information</h2>
+      <p>
+        We do not sell your personal information as a standalone product. We may share information in the
+        following circumstances, as necessary to operate WegoWhile:
+      </p>
+      <ul>
+        <li><strong>With other users:</strong> Information and content you intentionally make public, such as your public profile, destination content, stories, comments, likes, or other public interactions.</li>
+        <li><strong>With service providers:</strong> Trusted vendors that help us provide hosting, databases, authentication, email delivery, security, analytics, crash reporting, storage, or other technical services, where applicable.</li>
+        <li><strong>For legal or safety reasons:</strong> When disclosure is reasonably necessary to comply with law, protect rights or safety, investigate misuse, or enforce applicable terms.</li>
+        <li><strong>Business transfers:</strong> In connection with a merger, acquisition, restructuring, financing, or sale of assets, subject to applicable law.</li>
+      </ul>
+      <p>
+        Service providers should only receive information necessary for the services they provide and are expected
+        to handle it according to applicable contractual and legal requirements.
+      </p>
+    </section>
+
+    <section id="public-content">
+      <h2>5. Public and Social Content</h2>
+      <p>
+        WegoWhile includes social and travel-sharing features. If you choose to make your profile or content public,
+        other users may be able to view the information you publish, including travel stories, destination content,
+        profile information, comments, likes, and other public interactions.
+      </p>
+      <p>
+        Please avoid posting sensitive personal information that you do not want other users to see.
+      </p>
+      <p>
+        You can use available privacy controls, including the public/private profile setting, to control the visibility
+        of supported profile information and content.
+      </p>
+    </section>
+
+    <section id="location">
+      <h2>6. Location Information</h2>
+      <p>
+        Some WegoWhile features may use location-related information to support destinations, maps, travel discovery,
+        or related functionality. Depending on the feature, location may be information that you explicitly enter or
+        information provided through a device permission that you choose to grant.
+      </p>
+      <p>
+        You can manage device-level location permissions through your operating-system settings. Restricting location
+        access may reduce or disable features that depend on location information.
+      </p>
+    </section>
+
+    <section id="security">
+      <h2>7. Data Security</h2>
+      <p>
+        We use reasonable technical and organizational measures designed to protect personal information against
+        unauthorized access, alteration, disclosure, or destruction. These measures may include authentication controls,
+        access restrictions, encrypted connections such as HTTPS/TLS, secure credential handling, and monitoring of our services.
+      </p>
+      <p>
+        No internet transmission or electronic storage method can be guaranteed to be completely secure. We therefore
+        cannot promise absolute security.
+      </p>
+    </section>
+
+    <section id="retention">
+      <h2>8. Data Retention</h2>
+      <p>
+        We retain personal information for as long as reasonably necessary to provide the service, maintain security,
+        resolve disputes, enforce agreements, meet legal obligations, and support legitimate operational needs.
+      </p>
+      <p>
+        Retention periods may differ depending on the type of information and why it was collected. When information
+        is no longer required, we aim to delete it, anonymize it, or securely dispose of it, subject to applicable law.
+      </p>
+    </section>
+
+    <section id="deletion">
+      <h2>9. Account and Data Deletion</h2>
+      <p>
+        If you create a WegoWhile account, you may request deletion of your account and associated personal data.
+      </p>
+      <p>
+        To request deletion, contact us at
+        <a href="mailto:wegowhile@gmail.com">wegowhile@gmail.com</a>
+        using the email address associated with your account and include “Account Deletion Request” in the subject line.
+      </p>
+      <p>
+        We will process eligible deletion requests in accordance with applicable law and our retention obligations.
+        Some information may be retained where required by law, needed for security/fraud prevention, or necessary to
+        establish, exercise, or defend legal claims.
+      </p>
+      <div class="callout">
+        <strong>Before publishing:</strong> If WegoWhile has an in-app account deletion option or a dedicated deletion webpage,
+        update this section with the exact in-app path or public URL. Google Play requires apps that allow account creation
+        to provide a clear and accessible account-deletion mechanism.
+      </div>
+    </section>
+
+    <section id="third-party">
+      <h2>10. Third-Party Services</h2>
+      <p>
+        WegoWhile may use third-party services to provide hosting, databases, authentication, email delivery, maps,
+        analytics, crash reporting, storage, security, or other infrastructure.
+      </p>
+      <p>
+        The specific third-party services used by the app can change over time. Where required, the relevant provider's
+        privacy terms and disclosures will apply to its processing of information.
+      </p>
+      <p class="callout">
+        <strong>Important for the developer:</strong> Replace this general description with the actual vendors and SDKs
+        present in the production build (for example, analytics, crash reporting, maps, advertising, sign-in, cloud storage,
+        push notifications, or AI services) and make the Play Console Data Safety form match the real implementation.
+      </p>
+    </section>
+
+    <section id="children">
+      <h2>11. Children's Privacy</h2>
+      <p>
+        WegoWhile is not intended to knowingly collect personal information from children where prohibited by applicable law.
+        If you believe a child has provided personal information in a manner that violates applicable requirements, please contact us
+        so we can review and take appropriate action.
+      </p>
+    </section>
+
+    <section id="rights">
+      <h2>12. Your Privacy Rights</h2>
+      <p>
+        Depending on your location and applicable law, you may have rights relating to your personal information, such as
+        the right to access, correct, delete, restrict, object to, or request a copy of certain information, or to withdraw
+        consent where processing is based on consent.
+      </p>
+      <p>
+        To exercise a privacy right, contact us using the privacy contact information in this policy. We may need to verify
+        your identity before fulfilling a request.
+      </p>
+    </section>
+
+    <section id="cookies">
+      <h2>13. Cookies and Similar Technologies</h2>
+      <p>
+        WegoWhile itself may use local storage, device identifiers, authentication tokens, or similar technologies that are
+        necessary to keep you signed in, remember preferences, maintain security, and operate the service. Third-party SDKs
+        may also use similar technologies where enabled in the app.
+      </p>
+      <p>
+        The specific technologies used depend on the production build and the services enabled at the time you use WegoWhile.
+      </p>
+    </section>
+
+    <section id="international">
+      <h2>14. International Data Processing</h2>
+      <p>
+        Our service providers or infrastructure may process information in countries other than the country where you live.
+        Where required by applicable law, we use appropriate safeguards for cross-border data transfers.
+      </p>
+    </section>
+
+    <section id="changes">
+      <h2>15. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy when our app, data practices, legal obligations, or services change. When we do,
+        we will update the effective date at the top of this page. Material changes may also be communicated through the app
+        or another appropriate channel where required.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>16. Contact Us</h2>
+      <p>
+        For questions, privacy requests, or concerns about this Privacy Policy, contact:
+      </p>
+      <div class="contact-card">
+        <strong>VaveNet</strong><br />
+        WegoWhile<br />
+        Privacy: <a href="mailto:wegowhile@gmail.com">wegowhile@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="play">
+      <h2>17. Google Play Transparency</h2>
+      <p>
+        This Privacy Policy is intended to describe WegoWhile's data practices in a clear and accessible way. The information
+        disclosed here should be kept consistent with the app's actual implementation and the Data Safety disclosures submitted
+        in Google Play Console.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 WegoWhile. All rights reserved.</p>
+    <p>Privacy Policy • WegoWhile</p>
+  </footer>
+</body>
+</html>
